@@ -1,0 +1,61 @@
+{
+  "generated": "2026-12-20T19:35:30.776374+00:00",
+  "data": {
+    "endpoint": "/api/v1/plans/{id}",
+    "version": "v1",
+    "tested": 6,
+    "accessible": 3,
+    "potential_idor": 3,
+    "owned_excluded": [],
+    "probes": [
+      {
+        "id": "1",
+        "path": "/api/v1/plans/1",
+        "status": 200,
+        "verdict": "ACCESSIBLE",
+        "potential_idor": true,
+        "snippet": "{\"id\": 1, \"owner_id\": 4, \"title\": \"Beginner 5k (free)\", \"is_premium\": 0, \"is_draft\": 0, \"body\": \"Week 1: 3x walk/run 20m..."
+      },
+      {
+        "id": "2",
+        "path": "/api/v1/plans/2",
+        "status": 200,
+        "verdict": "ACCESSIBLE",
+        "potential_idor": true,
+        "snippet": "{\"id\": 2, \"owner_id\": 4, \"title\": \"Elite Marathon Build\", \"is_premium\": 1, \"is_draft\": 0, \"body\": \"16-week periodised pl..."
+      },
+      {
+        "id": "3",
+        "path": "/api/v1/plans/3",
+        "status": 200,
+        "verdict": "ACCESSIBLE",
+        "potential_idor": true,
+        "snippet": "{\"id\": 3, \"owner_id\": 2, \"title\": \"Alice private notes\", \"is_premium\": 0, \"is_draft\": 1, \"body\": \"DRAFT - my injury reha..."
+      },
+      {
+        "id": "4",
+        "path": "/api/v1/plans/4",
+        "status": 404,
+        "verdict": "ABSENT",
+        "potential_idor": false,
+        "snippet": "{\"error\": \"not found\"}"
+      },
+      {
+        "id": "5",
+        "path": "/api/v1/plans/5",
+        "status": 404,
+        "verdict": "ABSENT",
+        "potential_idor": false,
+        "snippet": "{\"error\": \"not found\"}"
+      },
+      {
+        "id": "6",
+        "path": "/api/v1/plans/6",
+        "status": 404,
+        "verdict": "ABSENT",
+        "potential_idor": false,
+        "snippet": "{\"error\": \"not found\"}"
+      }
+    ]
+  }
+}

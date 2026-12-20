@@ -1,0 +1,61 @@
+{
+  "generated": "2026-12-20T19:35:30.862475+00:00",
+  "data": {
+    "endpoint": "/api/v2/plans/{id}",
+    "version": "v2",
+    "tested": 6,
+    "accessible": 1,
+    "potential_idor": 1,
+    "owned_excluded": [],
+    "probes": [
+      {
+        "id": "1",
+        "path": "/api/v2/plans/1",
+        "status": 200,
+        "verdict": "ACCESSIBLE",
+        "potential_idor": true,
+        "snippet": "{\"id\": 1, \"owner_id\": 4, \"title\": \"Beginner 5k (free)\", \"is_premium\": false, \"body\": \"Week 1: 3x walk/run 20min ...\"}"
+      },
+      {
+        "id": "2",
+        "path": "/api/v2/plans/2",
+        "status": 402,
+        "verdict": "DENIED",
+        "potential_idor": false,
+        "snippet": "{\"error\": \"premium subscription required\"}"
+      },
+      {
+        "id": "3",
+        "path": "/api/v2/plans/3",
+        "status": 404,
+        "verdict": "ABSENT",
+        "potential_idor": false,
+        "snippet": "{\"error\": \"not found\"}"
+      },
+      {
+        "id": "4",
+        "path": "/api/v2/plans/4",
+        "status": 404,
+        "verdict": "ABSENT",
+        "potential_idor": false,
+        "snippet": "{\"error\": \"not found\"}"
+      },
+      {
+        "id": "5",
+        "path": "/api/v2/plans/5",
+        "status": 404,
+        "verdict": "ABSENT",
+        "potential_idor": false,
+        "snippet": "{\"error\": \"not found\"}"
+      },
+      {
+        "id": "6",
+        "path": "/api/v2/plans/6",
+        "status": 404,
+        "verdict": "ABSENT",
+        "potential_idor": false,
+        "snippet": "{\"error\": \"not found\"}"
+      }
+    ]
+  }
+}

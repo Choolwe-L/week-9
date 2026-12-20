@@ -1,0 +1,232 @@
+{
+  "generated": "2026-12-20T19:35:30.758475+00:00",
+  "data": {
+    "target": "http://127.0.0.1:5000",
+    "audited": 4,
+    "failures": 2,
+    "results": [
+      {
+        "method": "GET",
+        "path": "/api/v1/leaderboard",
+        "status": 200,
+        "grade": "FAIL",
+        "missing_required": 4,
+        "checks": [
+          {
+            "header": "Strict-Transport-Security",
+            "required": true,
+            "present": false,
+            "value": null,
+            "expected": "HSTS with max-age >= 180 days",
+            "verdict": "MISSING"
+          },
+          {
+            "header": "X-Content-Type-Options",
+            "required": true,
+            "present": false,
+            "value": null,
+            "expected": "nosniff",
+            "verdict": "MISSING"
+          },
+          {
+            "header": "Content-Security-Policy",
+            "required": true,
+            "present": false,
+            "value": null,
+            "expected": "a default-src policy",
+            "verdict": "MISSING"
+          },
+          {
+            "header": "Referrer-Policy",
+            "required": false,
+            "present": false,
+            "value": null,
+            "expected": "a referrer policy",
+            "verdict": "absent (optional)"
+          },
+          {
+            "header": "Cache-Control",
+            "required": true,
+            "present": false,
+            "value": null,
+            "expected": "no-store / private for sensitive data",
+            "verdict": "MISSING"
+          }
+        ],
+        "leaks": [
+          {
+            "header": "X-Powered-By",
+            "value": "Flask/3.0.3 Python/3.13.18",
+            "issue": "leaks framework/version"
+          },
+          {
+            "header": "Access-Control-Allow-Origin",
+            "value": "*",
+            "issue": "wildcard CORS leaks data cross-origin (fail only when value is '*')"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/users/me",
+        "status": 200,
+        "grade": "FAIL",
+        "missing_required": 4,
+        "checks": [
+          {
+            "header": "Strict-Transport-Security",
+            "required": true,
+            "present": false,
+            "value": null,
+            "expected": "HSTS with max-age >= 180 days",
+            "verdict": "MISSING"
+          },
+          {
+            "header": "X-Content-Type-Options",
+            "required": true,
+            "present": false,
+            "value": null,
+            "expected": "nosniff",
+            "verdict": "MISSING"
+          },
+          {
+            "header": "Content-Security-Policy",
+            "required": true,
+            "present": false,
+            "value": null,
+            "expected": "a default-src policy",
+            "verdict": "MISSING"
+          },
+          {
+            "header": "Referrer-Policy",
+            "required": false,
+            "present": false,
+            "value": null,
+            "expected": "a referrer policy",
+            "verdict": "absent (optional)"
+          },
+          {
+            "header": "Cache-Control",
+            "required": true,
+            "present": false,
+            "value": null,
+            "expected": "no-store / private for sensitive data",
+            "verdict": "MISSING"
+          }
+        ],
+        "leaks": [
+          {
+            "header": "X-Powered-By",
+            "value": "Flask/3.0.3 Python/3.13.18",
+            "issue": "leaks framework/version"
+          },
+          {
+            "header": "Access-Control-Allow-Origin",
+            "value": "*",
+            "issue": "wildcard CORS leaks data cross-origin (fail only when value is '*')"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/leaderboard",
+        "status": 200,
+        "grade": "PASS",
+        "missing_required": 0,
+        "checks": [
+          {
+            "header": "Strict-Transport-Security",
+            "required": true,
+            "present": true,
+            "value": "max-age=63072000; includeSubDomains",
+            "expected": "HSTS with max-age >= 180 days",
+            "verdict": "ok"
+          },
+          {
+            "header": "X-Content-Type-Options",
+            "required": true,
+            "present": true,
+            "value": "nosniff",
+            "expected": "nosniff",
+            "verdict": "ok"
+          },
+          {
+            "header": "Content-Security-Policy",
+            "required": true,
+            "present": true,
+            "value": "default-src 'none'; frame-ancestors 'none'",
+            "expected": "a default-src policy",
+            "verdict": "ok"
+          },
+          {
+            "header": "Referrer-Policy",
+            "required": false,
+            "present": true,
+            "value": "no-referrer",
+            "expected": "a referrer policy",
+            "verdict": "ok"
+          },
+          {
+            "header": "Cache-Control",
+            "required": true,
+            "present": true,
+            "value": "no-store",
+            "expected": "no-store / private for sensitive data",
+            "verdict": "ok"
+          }
+        ],
+        "leaks": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/v2/users/me",
+        "status": 200,
+        "grade": "PASS",
+        "missing_required": 0,
+        "checks": [
+          {
+            "header": "Strict-Transport-Security",
+            "required": true,
+            "present": true,
+            "value": "max-age=63072000; includeSubDomains",
+            "expected": "HSTS with max-age >= 180 days",
+            "verdict": "ok"
+          },
+          {
+            "header": "X-Content-Type-Options",
+            "required": true,
+            "present": true,
+            "value": "nosniff",
+            "expected": "nosniff",
+            "verdict": "ok"
+          },
+          {
+            "header": "Content-Security-Policy",
+            "required": true,
+            "present": true,
+            "value": "default-src 'none'; frame-ancestors 'none'",
+            "expected": "a default-src policy",
+            "verdict": "ok"
+          },
+          {
+            "header": "Referrer-Policy",
+            "required": false,
+            "present": true,
+            "value": "no-referrer",
+            "expected": "a referrer policy",
+            "verdict": "ok"
+          },
+          {
+            "header": "Cache-Control",
+            "required": true,
+            "present": true,
+            "value": "no-store",
+            "expected": "no-store / private for sensitive data",
+            "verdict": "ok"
+          }
+        ],
+        "leaks": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+################################################################ 
+# 1. API interaction automation (login + profile)
+ ################################################################
+INFO    fittrack_sec: target http://127.0.0.1:5000 healthy
+INFO    fittrack_sec: authenticated as bob on v1
+INFO    fittrack_sec: [ok ] get_profile            -> 200 (1ms) GET /users/me
+INFO    fittrack_sec: [ok ] leaderboard            -> 200 (1ms) GET /leaderboard
+INFO    fittrack_sec: [ok ] workout_detail         -> 200 (1ms) GET /workouts/1
+INFO    fittrack_sec: evidence written to evidence/api_automation_results.json
+[+] 4/4 steps ok on v1
+
+################################################################ 
+# 2. Security header audit (v1 vs v2)
+ ################################################################
+INFO    fittrack_sec: authenticated as bob on v1
+INFO    fittrack_sec: /api/v1/leaderboard          200    missing=4 leaks=2 -> FAIL
+INFO    fittrack_sec: /api/v1/users/me             200    missing=4 leaks=2 -> FAIL
+INFO    fittrack_sec: authenticated as bob on v2
+INFO    fittrack_sec: /api/v2/leaderboard          200    missing=0 leaks=0 -> PASS
+INFO    fittrack_sec: /api/v2/users/me             200    missing=0 leaks=0 -> PASS
+INFO    fittrack_sec: evidence written to evidence/header_audit_results.json
+[+] audited 4 responses, 2 graded FAIL
+
+################################################################ 
+# 3. IDOR scan: workout plans on v1 (bob owns none)
+ ################################################################
+INFO    fittrack_sec: authenticated as bob on v1
+INFO    fittrack_sec: id=1    200        ACCESSIBLE  <-- potential IDOR
+INFO    fittrack_sec: id=2    200        ACCESSIBLE  <-- potential IDOR
+INFO    fittrack_sec: id=3    200        ACCESSIBLE  <-- potential IDOR
+INFO    fittrack_sec: id=4    404        ABSENT      
+INFO    fittrack_sec: id=5    404        ABSENT      
+INFO    fittrack_sec: id=6    404        ABSENT      
+INFO    fittrack_sec: evidence written to evidence/idor_scan_v1_plans.json
+[+] 3 potential IDOR of 6 objects on /api/v1/plans/{id}
+
+################################################################ 
+# 4. IDOR scan: same endpoint on hardened v2
+ ################################################################
+INFO    fittrack_sec: authenticated as bob on v2
+INFO    fittrack_sec: id=1    200        ACCESSIBLE  <-- potential IDOR
+INFO    fittrack_sec: id=2    402        DENIED      
+INFO    fittrack_sec: id=3    404        ABSENT      
+INFO    fittrack_sec: id=4    404        ABSENT      
+INFO    fittrack_sec: id=5    404        ABSENT      
+INFO    fittrack_sec: id=6    404        ABSENT      
+INFO    fittrack_sec: evidence written to evidence/idor_scan_v2_plans.json
+[+] 1 potential IDOR of 6 objects on /api/v2/plans/{id}
+
+[+] Week 9 toolkit run complete; see evidence/.

@@ -1,0 +1,8 @@
+# Candidate object IDs for IDOR/BOLA scanning (one per line, '#' = comment).
+# The lab seeds classes 1-3, plans 1-3, workouts 1-6; a wider sweep is normal.
+1
+2
+3
+4
+5
+6
